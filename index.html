@@ -4,56 +4,214 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08090b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="JARVIS">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>TOLGAN JARVIS</title>
+
 <style>
 :root{--bg:#08090b;--panel:#111317;--panel2:#171a20;--gold:#d5ad55;--gold2:#f0d58b;--muted:#9297a1;--line:rgba(213,173,85,.22);--white:#f4f2ec}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 10%,#20202a 0,#0b0c10 38%,#070809 100%);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-.app{max-width:520px;margin:auto;padding:20px 16px 38px}.top{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 18px}.brand{letter-spacing:3px;font-size:15px;font-weight:800}.brand span{color:var(--gold)}.status{font-size:10px;color:#b9c9b7;letter-spacing:1.5px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7bd18a;margin-right:6px;box-shadow:0 0 10px #7bd18a}
-.hero{text-align:center;padding:18px 0 24px}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);margin-bottom:20px}.orb-wrap{height:205px;display:grid;place-items:center;position:relative}.orb{width:154px;height:154px;border-radius:50%;border:1px solid rgba(240,213,139,.8);background:radial-gradient(circle at 50% 48%,rgba(213,173,85,.24),rgba(213,173,85,.04) 48%,transparent 68%);box-shadow:0 0 24px rgba(213,173,85,.18),inset 0 0 26px rgba(213,173,85,.12);position:relative;display:grid;place-items:center}.orb:before,.orb:after{content:"";position:absolute;border:1px solid rgba(213,173,85,.34);border-radius:50%;inset:-13px;animation:spin 18s linear infinite}.orb:after{inset:-25px;border-style:dashed;opacity:.5;animation-direction:reverse;animation-duration:35s}.core{font-size:30px;color:var(--gold2);text-shadow:0 0 18px rgba(240,213,139,.7);font-weight:300;letter-spacing:2px}.orb.listening{box-shadow:0 0 42px rgba(213,173,85,.55),inset 0 0 35px rgba(213,173,85,.25)}@keyframes spin{to{transform:rotate(360deg)}}h1{font-size:23px;letter-spacing:4px;margin:12px 0 7px}.subtitle{font-size:12px;color:var(--muted)}.voice{display:flex;justify-content:center;gap:12px;margin:20px 0 8px}.btn{border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#1c1d21,#101114);color:var(--white);padding:13px 17px;font-size:12px;font-weight:650;letter-spacing:.5px}.btn.primary{background:linear-gradient(135deg,#e3c477,#a77b2d);color:#17130a;border:0;min-width:145px}.btn:active{transform:scale(.98)}.section-title{font-size:10px;letter-spacing:2px;color:var(--gold);margin:25px 2px 12px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{background:linear-gradient(145deg,#17191e,#101216);border:1px solid var(--line);border-radius:15px;padding:15px 14px;min-height:92px;text-align:left;color:var(--white)}.tile .ico{font-size:20px;margin-bottom:9px}.tile strong{display:block;font-size:12px;letter-spacing:.8px}.tile small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.tile.active{border-color:var(--gold);background:#201c13}.chat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:20px}.chat-head{font-size:10px;color:var(--gold);letter-spacing:2px;margin-bottom:10px}.messages{min-height:54px;max-height:180px;overflow:auto;font-size:12px;line-height:1.5;color:#d9d9d5}.msg{padding:8px 10px;background:#1a1d23;border-radius:10px;margin:6px 0}.msg.you{border:1px solid rgba(213,173,85,.22)}.inputrow{display:flex;gap:8px;margin-top:10px}.inputrow input{min-width:0;flex:1;background:#090a0d;border:1px solid #30333a;border-radius:10px;padding:12px;color:white;font-size:12px;outline:none}.inputrow input:focus{border-color:var(--gold)}.send{border:0;border-radius:10px;background:var(--gold);color:#17130a;padding:0 15px;font-weight:800}.note{font-size:10px;color:#777e88;line-height:1.5;margin:12px 2px}.footer{text-align:center;color:#686e78;font-size:9px;letter-spacing:2px;margin-top:25px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 10%,#20202a 0,#0b0c10 38%,#070809 100%);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.app{max-width:520px;margin:auto;padding:20px 16px 38px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 18px}
+.brand{letter-spacing:3px;font-size:15px;font-weight:800}
+.brand span{color:var(--gold)}
+.status{font-size:10px;color:#b9c9b7;letter-spacing:1.5px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7bd18a;margin-right:6px;box-shadow:0 0 10px #7bd18a}
+.hero{text-align:center;padding:18px 0 24px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);margin-bottom:20px}
+.orb-wrap{height:205px;display:grid;place-items:center;position:relative}
+.orb{width:154px;height:154px;border-radius:50%;border:1px solid rgba(240,213,139,.8);background:radial-gradient(circle at 50% 48%,rgba(213,173,85,.24),rgba(213,173,85,.04) 48%,transparent 68%);box-shadow:0 0 24px rgba(213,173,85,.18),inset 0 0 26px rgba(213,173,85,.12);position:relative;display:grid;place-items:center}
+.orb:before,.orb:after{content:"";position:absolute;border:1px solid rgba(213,173,85,.34);border-radius:50%;inset:-13px;animation:spin 18s linear infinite}
+.orb:after{inset:-25px;border-style:dashed;opacity:.5;animation-direction:reverse;animation-duration:35s}
+.core{font-size:30px;color:var(--gold2);text-shadow:0 0 18px rgba(240,213,139,.7);font-weight:300;letter-spacing:2px}
+.orb.listening{box-shadow:0 0 42px rgba(213,173,85,.55),inset 0 0 35px rgba(213,173,85,.25)}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:23px;letter-spacing:4px;margin:12px 0 7px}
+.subtitle{font-size:12px;color:var(--muted)}
+.voice{display:flex;justify-content:center;gap:12px;margin:20px 0 8px}
+.btn{border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#1c1d21,#101114);color:var(--white);padding:13px 17px;font-size:12px;font-weight:650;letter-spacing:.5px}
+.btn.primary{background:linear-gradient(135deg,#e3c477,#a77b2d);color:#17130a;border:0;min-width:145px}
+.btn:active{transform:scale(.98)}
+.section-title{font-size:10px;letter-spacing:2px;color:var(--gold);margin:25px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{background:linear-gradient(145deg,#17191e,#101216);border:1px solid var(--line);border-radius:15px;padding:15px 14px;min-height:92px;text-align:left;color:var(--white)}
+.tile .ico{font-size:20px;margin-bottom:9px}
+.tile strong{display:block;font-size:12px;letter-spacing:.8px}
+.tile small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.tile.active{border-color:var(--gold);background:#201c13}
+.chat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:20px}
+.chat-head{font-size:10px;color:var(--gold);letter-spacing:2px;margin-bottom:10px}
+.messages{min-height:54px;max-height:180px;overflow:auto;font-size:12px;line-height:1.5;color:#d9d9d5}
+.msg{padding:8px 10px;background:#1a1d23;border-radius:10px;margin:6px 0}
+.msg.you{border:1px solid rgba(213,173,85,.22)}
+.inputrow{display:flex;gap:8px;margin-top:10px}
+.inputrow input{min-width:0;flex:1;background:#090a0d;border:1px solid #30333a;border-radius:10px;padding:12px;color:white;font-size:12px;outline:none}
+.inputrow input:focus{border-color:var(--gold)}
+.send{border:0;border-radius:10px;background:var(--gold);color:#17130a;padding:0 15px;font-weight:800}
+.note{font-size:10px;color:#777e88;line-height:1.5;margin:12px 2px}
+.footer{text-align:center;color:#686e78;font-size:9px;letter-spacing:2px;margin-top:25px}
 @media(min-width:520px){.app{padding-top:28px}.hero{padding-top:24px}}
 </style>
 </head>
+
 <body>
 <main class="app">
-  <header class="top"><div class="brand">TOLGAN <span>JARVIS</span></div><div class="status"><i class="dot"></i>INTERFACCIA ATTIVA</div></header>
-  <section class="hero">
-    <div class="eyebrow">PERSONAL &amp; BUSINESS AI</div>
-    <div class="orb-wrap"><div class="orb" id="orb"><div class="core">T</div></div></div>
-    <h1>BUONGIORNO</h1>
-    <div class="subtitle">Sono JARVIS. Il centro di comando di Tolgan.</div>
-    <div class="voice">
-      <button class="btn primary" id="voiceBtn">🎙 PARLA CON JARVIS</button>
-      <button class="btn" id="stopBtn">■ STOP</button>
-    </div>
-  </section>
-  <div class="section-title">CENTRO DI COMANDO</div>
-  <section class="grid">
-    <button class="tile" data-name="FINANCE"><div class="ico">◈</div><strong>FINANCE</strong><small>Fatturato · costi · margini</small></button>
-    <button class="tile" data-name="SALES"><div class="ico">⌕</div><strong>SALES</strong><small>Clienti · contatti · preventivi</small></button>
-    <button class="tile" data-name="OPERATIONS"><div class="ico">▦</div><strong>OPERATIONS</strong><small>Dipendenti · cantieri · turni</small></button>
-    <button class="tile" data-name="ADS MANAGER"><div class="ico">◉</div><strong>ADS MANAGER</strong><small>Google · Facebook · Instagram</small></button>
-    <button class="tile" data-name="MARKETING"><div class="ico">✧</div><strong>MARKETING</strong><small>Social · contenuti · strategie</small></button>
-    <button class="tile" data-name="TASK MANAGER"><div class="ico">☷</div><strong>TASK MANAGER</strong><small>Scadenze · promemoria · agenda</small></button>
-  </section>
-  <section class="chat">
-    <div class="chat-head">▸ COMUNICAZIONE CON JARVIS</div>
-    <div class="messages" id="messages"><div class="msg">Sistema inizializzato. Questa è la prima interfaccia dimostrativa: il collegamento al vero motore AI verrà configurato nel prossimo passaggio.</div></div>
-    <div class="inputrow"><input id="prompt" placeholder="Scrivi un comando..." autocomplete="off"><button class="send" id="send">INVIA</button></div>
-  </section>
-  <p class="note">Versione 1.0 · Interfaccia dimostrativa. I comandi vocali usano il supporto del browser, se disponibile. Le risposte non sono ancora collegate a un'intelligenza artificiale né ai dati aziendali.</p>
-  <div class="footer">TOLGAN SRLS · PRIVATE COMMAND CENTER</div>
+
+<header class="top">
+<div class="brand">TOLGAN <span>JARVIS</span></div>
+<div class="status"><i class="dot"></i>INTERFACCIA ATTIVA</div>
+</header>
+
+<section class="hero">
+<div class="eyebrow">PERSONAL &amp; BUSINESS AI</div>
+<div class="orb-wrap">
+<div class="orb" id="orb"><div class="core">T</div></div>
+</div>
+<h1>BUONGIORNO</h1>
+<div class="subtitle">Sono JARVIS. Il centro di comando di Tolgan.</div>
+
+<div class="voice">
+<button class="btn primary" id="voiceBtn">🎙 PARLA CON JARVIS</button>
+<button class="btn" id="stopBtn">■ STOP</button>
+</div>
+</section>
+
+<div class="section-title">CENTRO DI COMANDO</div>
+
+<section class="grid">
+<button class="tile" data-name="FINANCE">
+<div class="ico">◈</div>
+<strong>FINANCE</strong>
+<small>Fatturato · costi · margini</small>
+</button>
+
+<button class="tile" data-name="SALES">
+<div class="ico">⌕</div>
+<strong>SALES</strong>
+<small>Clienti · contatti · preventivi</small>
+</button>
+
+<button class="tile" data-name="OPERATIONS">
+<div class="ico">▦</div>
+<strong>OPERATIONS</strong>
+<small>Dipendenti · cantieri · turni</small>
+</button>
+
+<button class="tile" data-name="ADS MANAGER">
+<div class="ico">◉</div>
+<strong>ADS MANAGER</strong>
+<small>Google · Facebook · Instagram</small>
+</button>
+
+<button class="tile" data-name="MARKETING">
+<div class="ico">✧</div>
+<strong>MARKETING</strong>
+<small>Social · contenuti · strategie</small>
+</button>
+
+<button class="tile" data-name="TASK MANAGER">
+<div class="ico">☷</div>
+<strong>TASK MANAGER</strong>
+<small>Scadenze · promemoria · agenda</small>
+</button>
+</section>
+
+<section class="chat">
+<div class="chat-head">▸ COMUNICAZIONE CON JARVIS</div>
+
+<div class="messages" id="messages">
+<div class="msg">Sistema inizializzato. Questa è la prima interfaccia dimostrativa: il collegamento al vero motore AI verrà configurato nel prossimo passaggio.</div>
+</div>
+
+<div class="inputrow">
+<input id="prompt" placeholder="Scrivi un comando..." autocomplete="off">
+<button class="send" id="send">INVIA</button>
+</div>
+</section>
+
+<p class="note">
+Versione 1.1 · Interfaccia dimostrativa. I comandi vocali usano il supporto del browser, se disponibile. Le risposte non sono ancora collegate a un'intelligenza artificiale né ai dati aziendali.
+</p>
+
+<div class="footer">TOLGAN SRLS · PRIVATE COMMAND CENTER</div>
+
 </main>
+
 <script>
-const messages=document.getElementById('messages'), input=document.getElementById('prompt'), orb=document.getElementById('orb');
-function add(text,who='jarvis'){const d=document.createElement('div');d.className='msg'+(who==='you'?' you':'');d.textContent=(who==='you'?'TU: ':'JARVIS: ')+text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
-function send(){const v=input.value.trim();if(!v)return;add(v,'you');input.value='';add('Comando ricevuto. Il motore AI e i moduli aziendali saranno collegati nella prossima fase.');}
-document.getElementById('send').onclick=send;input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tile').forEach(x=>x.classList.remove('active'));t.classList.add('active');add('Hai aperto il reparto '+t.dataset.name+'. Il modulo verrà attivato quando collegheremo database e automazioni.')});
+const messages=document.getElementById('messages');
+const input=document.getElementById('prompt');
+const orb=document.getElementById('orb');
+
+function add(text,who='jarvis'){
+const d=document.createElement('div');
+d.className='msg'+(who==='you'?' you':'');
+d.textContent=(who==='you'?'TU: ':'JARVIS: ')+text;
+messages.appendChild(d);
+messages.scrollTop=messages.scrollHeight;
+}
+
+function send(){
+const v=input.value.trim();
+if(!v)return;
+add(v,'you');
+input.value='';
+add('Comando ricevuto. Il motore AI e i moduli aziendali saranno collegati nella prossima fase.');
+}
+
+document.getElementById('send').onclick=send;
+input.addEventListener('keydown',e=>{
+if(e.key==='Enter')send();
+});
+
+document.querySelectorAll('.tile').forEach(t=>{
+t.onclick=()=>{
+document.querySelectorAll('.tile').forEach(x=>x.classList.remove('active'));
+t.classList.add('active');
+add('Hai aperto il reparto '+t.dataset.name+'. Il modulo verrà attivato quando collegheremo database e automazioni.');
+};
+});
+
 let recognition;
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SpeechRecognition){recognition=new SpeechRecognition();recognition.lang='it-IT';recognition.interimResults=false;recognition.onstart=()=>orb.classList.add('listening');recognition.onend=()=>orb.classList.remove('listening');recognition.onresult=e=>{input.value=e.results[0][0].transcript;send()};}
-document.getElementById('voiceBtn').onclick=()=>{if(!recognition){add('Il riconoscimento vocale non è supportato da questo browser. Prova con Safari o Chrome aggiornato.');return;}try{recognition.start()}catch(e){}};
-document.getElementById('stopBtn').onclick=()=>{if(recognition)recognition.stop();orb.classList.remove('listening');};
+
+if(SpeechRecognition){
+recognition=new SpeechRecognition();
+recognition.lang='it-IT';
+recognition.interimResults=false;
+recognition.onstart=()=>orb.classList.add('listening');
+recognition.onend=()=>orb.classList.remove('listening');
+recognition.onresult=e=>{
+input.value=e.results[0][0].transcript;
+send();
+};
+}
+
+document.getElementById('voiceBtn').onclick=()=>{
+if(!recognition){
+add('Il riconoscimento vocale non è supportato da questo browser. Prova con Safari o Chrome aggiornato.');
+return;
+}
+try{recognition.start()}catch(e){}
+};
+
+document.getElementById('stopBtn').onclick=()=>{
+if(recognition)recognition.stop();
+orb.classList.remove('listening');
+};
+
+/* REGISTRAZIONE PWA */
+if('serviceWorker' in navigator){
+window.addEventListener('load',()=>{
+navigator.serviceWorker.register('./service-worker.js')
+.then(()=>console.log('JARVIS: sistema PWA attivo'))
+.catch(error=>console.error('Errore PWA:',error));
+});
+}
 </script>
+
 </body>
 </html>
